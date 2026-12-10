@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tidyup"
+version = "0.1.0"
+description = "Organise automatiquement le dossier ~/Downloads par catégorie de fichier"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "P1" }, { name = "P2" }]   # TODO: mettre vos vrais noms
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+tidyup = "tidyup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules --doctest-glob='*.md'"
+testpaths = ["src", "tests", "README.md"]
