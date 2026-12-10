@@ -1,9 +1,10 @@
 # tidyup
 
+Projet de Master - Création d'un package
 Organisateur automatique de fichiers : `tidyup` range le contenu de votre dossier
 `~/Downloads` dans des sous-dossiers par catégorie (Images, Documents, Vidéos…).
 
-## Fonctionnalités
+## Les fonctionnalités du package
 
 - Classement par extension (Images, Documents, Videos, Audio, Archives, Code, Installateurs, Autres)
 - Mode simulation `--dry-run` : rien n'est déplacé
@@ -11,52 +12,19 @@ Organisateur automatique de fichiers : `tidyup` range le contenu de votre dossie
 - Les téléchargements en cours (`.crdownload`, `.part`, `.tmp`) et les fichiers cachés sont ignorés
 - Logging configurable (`-v`, `--log-file`)
 
-## Installation
+## Comment l'installer
 
-Python 3.10 ou plus est requis.
-
+Python 3.10 ou plus requis.
+Commande :
 ```bash
-git clone https://github.com/<votre-compte>/packaging_python_tidyup.git
+git clone https://github.com/E-VAA/packaging_python_titdyup.git
 cd packaging_python_tidyup
 python -m venv .venv
-source .venv/bin/activate        # Windows : .venv\Scripts\activate
+source .venv/bin/activate        #pour Windows : .venv\Scripts\activate
 pip install .
 ```
 
-Pour le développement (tests) : `pip install -e ".[dev]"`
-
-## Utilisation
-
-```bash
-tidyup --help
-tidyup organize --dry-run -v          # simulation détaillée de ~/Downloads
-tidyup organize                       # trie ~/Downloads
-tidyup organize --path ~/Desktop      # trie un autre dossier
-tidyup list-categories                # affiche les catégories
-tidyup --version
-```
-
-Le package peut aussi être lancé avec `python -m tidyup`.
-
-> Conseil : essayez d'abord avec `--dry-run`, ou sur un dossier de test.
-
-## Utilisation en tant que bibliothèque
-
-```python
->>> from pathlib import Path
->>> from tidyup import categorize
->>> categorize(Path("cours.pdf"))
-'Documents'
-
-```
-
-## Tests
-
-```bash
-pytest                  # tests unitaires + doctests (code et README)
-```
-
-## Structure du projet
+## La structure du projet
 
 ```
 src/tidyup/
@@ -68,7 +36,15 @@ src/tidyup/
 tests/              tests unitaires
 ```
 
-## Auteurs
 
-- P1 : cœur métier
-- P2 : CLI, packaging, qualité
+## Les versions du package et évolutions 
+V.1.0 -> Fonctionnalité catégories `categories.py`
+```
+# Doit afficher : tidyup 0.1.0
+
+tidyup list-categories
+# Doit afficher le tableau des catégories
+
+python -m tidyup --help
+# Doit afficher l'aide
+```
