@@ -1,8 +1,8 @@
 # tidyup
 
 Projet de Master - Création d'un package
-Organisateur automatique de fichiers : `tidyup` range le contenu de votre dossier
-`~/Downloads` dans des sous-dossiers par catégorie (Images, Documents, Vidéos…).
+Organisateur automatique de fichiers : `tidyup` range le contenu de votre dossier `~/Downloads` dans des sous-dossiers par catégorie (Images, Documents, Vidéos…).
+Participant : ...(P1), ...(P2)
 
 ## Les fonctionnalités du package
 
@@ -27,24 +27,22 @@ pip install .
 ## La structure du projet
 
 ```
-src/tidyup/
-├── cli.py          interface en ligne de commande
-├── categories.py   extension -> catégorie
-├── scanner.py      sélection des fichiers à traiter
-├── organizer.py    déplacement des fichiers
-└── log.py          configuration du logging
-tests/              tests unitaires
-```
+packaging_python_tidyup/
+├── docs/
+│   ├── repartition.md
+│   ├── suivi_projet.md
+│   └── versions.md
+├── src/
+│   └── tidyup/
+│       ├── __init__.py
+│       ├── cli.py          # Interface en ligne de commande
+│       ├── categories.py   # Association extension → catégorie
+│       ├── scanner.py     # Sélection des fichiers à traiter
+│       ├── organizer.py   # Déplacement des fichiers
+│       └── log.py         # Configuration du logging
+└── tests/
+    ├── test_categories.py
+    ├── test_cli.py
+    └── test_organizer.py
 
-
-## Les versions du package et évolutions 
-V.1.0 -> Fonctionnalité catégories `categories.py`
-```
-# Doit afficher : tidyup 0.1.0
-
-tidyup list-categories
-# Doit afficher le tableau des catégories
-
-python -m tidyup --help
-# Doit afficher l'aide
 ```
